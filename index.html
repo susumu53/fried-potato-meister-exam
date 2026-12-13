@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フライドポテトマイスター認定試験（3級・2級・1級）</title>
+  <style>
+    :root {
+      --primary: #3b2314;
+      --primary-dark: #26150b;
+      --primary-light: #fdf6e9;
+      --accent: #c88a1e;
+      --accent-dark: #a06b12;
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d6ccc2;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --ng-bg: #fef2f2;
+      --ng-border: #ef4444;
+      --ng-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 24px 16px;
+      border-bottom: 4px solid var(--accent);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: #f3e6d3;
+    }
+
+    .link-bar {
+      background: var(--primary-light);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .link-bar a {
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0 10px;
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(59, 35, 20, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.28rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--primary);
+    }
+
+    ul.info-list {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    ul.info-list li {
+      margin-bottom: 8px;
+    }
+
+    .note-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .grade-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      position: relative;
+      font-family: inherit;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grade-card:hover {
+      border-color: var(--accent);
+      background: var(--primary-light);
+    }
+
+    .grade-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(200, 138, 30, 0.28);
+    }
+
+    .grade-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #ffffff;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .grade-pill.g3 { background: #8c5a2b; }
+    .grade-pill.g2 { background: #475569; }
+    .grade-pill.g1 { background: #b47b17; }
+
+    .grade-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .grade-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .grade-passed-badge {
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .history-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .btn-link-reset {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .btn-link-reset:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      font-size: 19px;
+      padding: 13px 16px;
+      border: 2px solid #b5a89c;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 35, 20, 0.16);
+    }
+
+    .error-msg {
+      color: var(--ng-text);
+      font-weight: 700;
+      margin: 8px 0 0;
+      min-height: 1.5em;
+    }
+
+    .btn {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #a89f96;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-block {
+      width: 100%;
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .progress-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      background: #ffffff;
+    }
+
+    .choice-label:hover {
+      border-color: var(--accent);
+      background: #fffdf9;
+    }
+
+    .choice-label.picked {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 700;
+    }
+
+    .choice-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .result-banner {
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+      border: 2px solid transparent;
+    }
+
+    .result-banner.pass {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .result-banner.fail {
+      background: var(--ng-bg);
+      border-color: var(--ng-border);
+      color: var(--ng-text);
+    }
+
+    .result-score {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    .cert-preview-wrap {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8f5f0;
+    }
+
+    #cert-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left-width: 6px;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .review-item.correct {
+      border-left-color: var(--ok-border);
+    }
+
+    .review-item.wrong {
+      border-left-color: var(--ng-border);
+    }
+
+    .review-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: #ffffff;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .review-badge.correct { background: var(--ok-border); }
+    .review-badge.wrong { background: var(--ng-border); }
+
+    .review-answer {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8f6f2;
+      border-radius: 6px;
+      font-size: 0.94rem;
+    }
+
+    .review-exp {
+      margin: 10px 0 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 20px 16px 40px;
+      border-top: 1px solid var(--border);
+      background: #f3efe8;
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .card { padding: 18px; }
+      .question-card { padding: 16px; }
+      header h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>フライドポテトマイスター認定試験</h1>
+    <p>全7章 オンライン講座 公式級別認定テスト（3級・2級・1級／受験無料）</p>
+  </header>
+
+  <nav class="link-bar" aria-label="関連ツール">
+    <a href="https://susumu53.github.io/fried-potato-tools/" target="_blank" rel="noopener">公式便利ツール集（官能評価・油劣化・タイマー・世界図鑑）を開く ↗</a>
+  </nav>
+
+  <main>
+    <!-- 画面1：スタート画面 -->
+    <section id="screen-start" class="card">
+      <h2>認定試験のご案内・受験級の選択</h2>
+      <ul class="info-list">
+        <li><strong>受験料</strong>：完全無料（制限時間なし・テキストや動画を見返しながら受験できます）</li>
+        <li><strong>出題形式</strong>：選択式4択（毎回、出題順と選択肢順がシャッフルされます）</li>
+        <li><strong>オンライン試験の最適化について</strong>：公式テキストの標準モデル（3級40問／2級60問／1級筆記＋論述）を、オンライン受験向けに最適化した級別認定試験です</li>
+        <li><strong>認定証</strong>：各級の合格基準を満たすと、その場で氏名・級・合格日・証明番号入りのPDF／PNG認定証を発行できます</li>
+      </ul>
+
+      <div class="history-bar">
+        <span><strong>ステップ1：受験する級を選択してください</strong></span>
+        <button type="button" id="reset-history-btn" class="btn-link-reset">このブラウザの合格履歴をリセット</button>
+      </div>
+
+      <div class="grade-grid" role="radiogroup" aria-label="受験級の選択">
+        <button type="button" class="grade-card selected" data-grade="grade3" aria-pressed="true">
+          <div>
+            <span class="grade-pill g3">3級（基礎）</span>
+            <div class="grade-title">フライドポテトマイスター 3級</div>
+            <div class="grade-meta">
+              対象：愛好家・調理入門者<br>
+              範囲：第1〜3章・第6章（基礎）<br>
+              問題数：<strong>全20問</strong> ／ 合格基準：<strong>75%以上（15問）</strong>
+            </div>
+          </div>
+          <div id="badge-grade3" class="grade-passed-badge hidden"></div>
+        </button>
+
+        <button type="button" class="grade-card" data-grade="grade2" aria-pressed="false">
+          <div>
+            <span class="grade-pill g2">2級（実践・科学）</span>
+            <div class="grade-title">フライドポテトマイスター 2級</div>
+            <div class="grade-meta">
+              対象：飲食店従事者・商品開発者<br>
+              範囲：全章（第4章・第5章重点）<br>
+              問題数：<strong>全20問</strong> ／ 合格基準：<strong>80%以上（16問）</strong>
+            </div>
+          </div>
+          <div id="badge-grade2" class="grade-passed-badge hidden"></div>
+        </button>
+
+        <button type="button" class="grade-card" data-grade="grade1" aria-pressed="false">
+          <div>
+            <span class="grade-pill g1">1級（マイスター）</span>
+            <div class="grade-title">フライドポテトマイスター 1級</div>
+            <div class="grade-meta">
+              対象：品質管理者・専門調理師・講師<br>
+              範囲：全章応用＋第7章（官能・設計判断）<br>
+              問題数：<strong>全25問</strong> ／ 合格基準：<strong>80%以上（20問）</strong>
+            </div>
+          </div>
+          <div id="badge-grade1" class="grade-passed-badge hidden"></div>
+        </button>
+      </div>
+
+      <div class="note-box">
+        <strong>個人情報の取り扱い：</strong>ご入力いただいたお名前は、合格時の認定証への印字のみに使用します。ブラウザ内だけで処理され、外部サーバーへ送信・保存されることはありません（合格バッジの保存もこのブラウザ内のみです）。
+      </div>
+
+      <label class="field-label" for="examinee-name">ステップ2：お名前（認定証に印字する氏名・30文字以内）</label>
+      <input type="text" id="examinee-name" maxlength="30" placeholder="例：芋田 揚太郎" autocomplete="name">
+      <p id="name-error" class="error-msg" role="alert"></p>
+
+      <button type="button" id="start-btn" class="btn btn-primary btn-block">選択した級（3級）の認定試験を始める</button>
+    </section>
+
+    <!-- 画面2：問題画面 -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-bar-wrap">
+        <div class="progress-top">
+          <span id="quiz-header-info">受験級：3級 ／ 受験者：</span>
+          <span id="progress-text">回答済み 0 / 20</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="card">
+        <p id="submit-hint" style="margin: 0 0 14px; color: var(--muted);">全問に回答すると「採点する」ボタンが押せるようになります。</p>
+        <div class="btn-row" style="margin-top: 0;">
+          <button type="button" id="back-start-btn" class="btn btn-secondary">級選択に戻る</button>
+          <button type="button" id="submit-btn" class="btn btn-primary" disabled>採点する</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 画面3：結果画面 -->
+    <section id="screen-result" class="hidden">
+      <div id="result-banner" class="result-banner">
+        <div id="result-grade-label" style="font-size: 1rem; font-weight: 700;"></div>
+        <div id="result-status" style="font-size: 1.45rem; font-weight: 700; margin-top: 4px;"></div>
+        <div id="result-score" class="result-score"></div>
+        <div id="result-message"></div>
+      </div>
+
+      <div id="cert-section" class="card hidden">
+        <h2>公式認定証の発行</h2>
+        <p id="cert-meta-text" style="margin: 0 0 12px;"></p>
+        <div class="cert-preview-wrap">
+          <canvas id="cert-canvas" width="2000" height="1414"></canvas>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="download-pdf-btn" class="btn btn-primary">PDF認定証をダウンロード</button>
+          <button type="button" id="open-pdf-btn" class="btn btn-gold">PDFを新しいタブで開く</button>
+          <button type="button" id="download-png-btn" class="btn btn-secondary">画像（PNG）で保存</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="btn-row" style="margin-top: 0;">
+          <button type="button" id="retry-btn" class="btn btn-primary">同じ級をもう一度受験する</button>
+          <button type="button" id="change-grade-btn" class="btn btn-secondary">別の級を選んで受験する</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="review-heading">採点結果と解説</h2>
+        <div id="review-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    本講座および認定証は民間認定講座の合格を示すものであり、国家資格や食品衛生責任者等の公的免許ではありません。<br>
+    フライドポテトマイスター認定講座 公式カリキュラム準拠
+  </footer>
+
+  <script>
+    const GRADE_CONFIGS = {
+      grade3: {
+        key: 'grade3',
+        shortName: '3級（基礎）',
+        certLabel: '3級（基礎）',
+        prefix: 'FPM3',
+        total: 20,
+        passLine: 15,
+        passPct: 75,
+        outerColor: '#8c5a2b',
+        innerColor: '#c08448',
+        badgeBg: '#8c5a2b'
+      },
+      grade2: {
+        key: 'grade2',
+        shortName: '2級（実践・科学）',
+        certLabel: '2級（実践・科学）',
+        prefix: 'FPM2',
+        total: 20,
+        passLine: 16,
+        passPct: 80,
+        outerColor: '#475569',
+        innerColor: '#94a3b8',
+        badgeBg: '#475569'
+      },
+      grade1: {
+        key: 'grade1',
+        shortName: '1級（マイスター）',
+        certLabel: '1級（マイスター）',
+        prefix: 'FPM1',
+        total: 25,
+        passLine: 20,
+        passPct: 80,
+        outerColor: '#3b2314',
+        innerColor: '#b47b17',
+        badgeBg: '#b47b17'
+      }
+    };
+
+    const QUESTION_BANK = {
+      grade3: [
+        {
+          lesson: '第1章',
+          q: 'ベルギーの「1680年ナミュール凍河伝説」に対し、食文化史家ピエール・ルクレルクらが史料批判で指摘した問題点として最も適切なものはどれか。',
+          choices: [
+            { text: 'ナミュール地方へのジャガイモ普及は1735年頃であり、当時の農民にとって大量の揚げ油は高価で、手稿の記述も少油ソテーに近いため', isCorrect: true },
+            { text: '1680年は記録的な暖冬であり、ムーズ川が凍結していなかったため', isCorrect: false },
+            { text: 'ナミュール地方では当時ジャガイモの栽培が法律で禁止されていたため', isCorrect: false },
+            { text: '1781年の手稿自体が存在せず、20世紀の創作小説だったため', isCorrect: false }
+          ],
+          explanation: 'ルクレルクとフェルナン・ピロットは、①ナミュールへのジャガイモ普及（1735年頃）との年代矛盾、②油脂が高価だったこと、③手稿がディープフライではなく薄切り芋の少油ソテーに近いことを挙げて史実性を否定しています。'
+        },
+        {
+          lesson: '第1章',
+          q: '18世紀後半にパリのポン・ヌフ橋の露天商で販売されていた揚げジャガイモに出会い、米国へレシピを持ち帰ったとされる米国第3代大統領は誰か。',
+          choices: [
+            { text: 'トーマス・ジェファーソン', isCorrect: true },
+            { text: 'ジョージ・ワシントン', isCorrect: false },
+            { text: 'ベンジャミン・フランクリン', isCorrect: false },
+            { text: 'エイブラハム・リンカーン', isCorrect: false }
+          ],
+          explanation: '駐仏公使だったトーマス・ジェファーソンは1780年代にパリで揚げジャガイモに出会い、「フランス風に揚げたジャガイモ」のレシピを米国へ持ち帰りました（料理人オノレ・ジュリアン由来とされます）。'
+        },
+        {
+          lesson: '第1章',
+          q: '独自のフリッツ文化（二度揚げ・牛脂・マヨネーズ・専門店フリッツコット）を育んだベルギーで、フリッツが国内の無形文化遺産に認定された年はどれか。',
+          choices: [
+            { text: '2016年', isCorrect: true },
+            { text: '1970年', isCorrect: false },
+            { text: '1993年', isCorrect: false },
+            { text: '2006年', isCorrect: false }
+          ],
+          explanation: 'ベルギーのフリッツ文化は、2016年にワロン＝ブリュッセル連盟およびフランダース地域で国内の無形文化遺産に認定されています。'
+        },
+        {
+          lesson: '第1章',
+          q: '冷凍フライドポテトを1940〜50年代に米国アイダホ州で商業化し、マクドナルドとの提携を通じて世界標準とした企業と、日本での定着の契機となった出来事の組み合わせはどれか。',
+          choices: [
+            { text: 'J.R.シンプロット社 ／ 1970年大阪万博・1971年マクドナルド1号店上陸', isCorrect: true },
+            { text: 'オレアイダ社 ／ 1964年東京オリンピック・1968年万博誘致決定', isCorrect: false },
+            { text: 'マッケイン社 ／ 1985年つくば科学万博・1990年牛脂廃止', isCorrect: false },
+            { text: 'ラム・ウェストン社 ／ 1955年高度経済成長開始・1960年スーパー普及', isCorrect: false }
+          ],
+          explanation: '冷凍フライドポテトは1940〜50年代にJ.R.シンプロット社（化学者レイ・L・ダンラップ）によって商業化され、日本では1970年大阪万博で認知され翌1971年のマクドナルド1号店上陸を機に定着しました。'
+        },
+        {
+          lesson: '第1章',
+          q: 'マイスター試験における「フライドポテトと隣接料理の境界」について、極薄切りを完全脱水・脆化させたスナックであり、外皮と内部の「二重食感コントラスト」を持たないものはどれか。',
+          choices: [
+            { text: 'ポテトチップス（Crisps）', isCorrect: true },
+            { text: 'ベルギー・フリッツ', isCorrect: false },
+            { text: 'ポム・ポン・ヌフ', isCorrect: false },
+            { text: 'ステーキフライ', isCorrect: false }
+          ],
+          explanation: 'ポテトチップス（英国ではCrisps）は極薄切りを完全脱水・脆化させたスナックで、外皮のカリッと感と内部のホクホク感という「二重食感コントラスト」を持ちません。'
+        },
+        {
+          lesson: '第2章',
+          q: '加工用ジャガイモの「乾物率（Dry Matter）」が18%を下回ると、フライドポテトの仕上がりはどうなるか。',
+          choices: [
+            { text: '水分過多となり、蒸発した水分の隙間に油を過剰に吸い込んでベチャッとした仕上がりになる', isCorrect: true },
+            { text: '水分が少なすぎて揚げている途中で砕け散る', isCorrect: false },
+            { text: '甘みが強すぎて必ず真っ白なまま揚がる', isCorrect: false },
+            { text: '吸油量がゼロになり、生焼けのまま表面だけ焦げる', isCorrect: false }
+          ],
+          explanation: '乾物率18%未満は水分過多であり、揚げ加熱時に水分が蒸発した後の空隙へ油が過剰に侵入し、油っぽくベチャッとした仕上がりになります。'
+        },
+        {
+          lesson: '第2章',
+          q: 'ジャガイモ中の「還元糖（ブドウ糖・果糖）」が過剰に含まれていると、高温加熱時にどのような問題が起きるか。',
+          choices: [
+            { text: 'アミノ酸と激しいメイラード反応を起こし、黒褐色の焦げ・苦味・アクリルアミド生成を招く', isCorrect: true },
+            { text: 'デンプンが糊化せず、芯がいつまでも生硬いままになる', isCorrect: false },
+            { text: '揚げ油の粘度が急速に下がり、水のようにサラサラになる', isCorrect: false },
+            { text: 'ジャガイモの皮が自動的に緑化してソラニンが増える', isCorrect: false }
+          ],
+          explanation: '還元糖が多いと高温でアミノ酸（アスパラギン等）と激しく反応し、黒褐色の焦げや苦味、さらに有害物質アクリルアミドの生成につながります。'
+        },
+        {
+          lesson: '第2章',
+          q: '1914年頃から続く北米の世界標準品種で、高乾物率・長形・好適な糖組成を持つ品種と、1910年頃からのベルギー・オランダ伝統主力品種の正しい組み合わせはどれか。',
+          choices: [
+            { text: 'ラセット・バーバンク ／ ビンチェ', isCorrect: true },
+            { text: 'マリス・パイパー ／ トヨシロ', isCorrect: false },
+            { text: 'シェポディ ／ アグリア', isCorrect: false },
+            { text: 'キタアカリ ／ メークイン', isCorrect: false }
+          ],
+          explanation: '北米の世界標準が「ラセット・バーバンク」（1914年頃〜）、ベルギー・オランダの伝統的主力が「ビンチェ」（1910年頃〜）です。マリス・パイパーは英国標準品種です。'
+        },
+        {
+          lesson: '第2章',
+          q: '日本初の本格加工用品種「トヨシロ」を親に、フレンチフライ専用として育成され、長形・低還元糖で揚げた際に中折れしにくい日本の品種はどれか。',
+          choices: [
+            { text: 'ホッカイコガネ', isCorrect: true },
+            { text: 'インカのめざめ', isCorrect: false },
+            { text: '男爵薯', isCorrect: false },
+            { text: 'シャドークイーン', isCorrect: false }
+          ],
+          explanation: 'トヨシロ（主にチップス用）を親にフレンチフライ専用として育成されたのが「ホッカイコガネ」で、内外のデンプン差が小さく中折れしにくいのが特徴です。'
+        },
+        {
+          lesson: '第2章',
+          q: '非ジャガイモ系のフライフォーマットのうち、南仏マルセイユ・ニース伝統の「ひよこ豆粉」をペースト成形して揚げる外カリ中クリーミーな料理はどれか。',
+          choices: [
+            { text: 'パニス（Panisse）', isCorrect: true },
+            { text: 'ハルミチーズフライ', isCorrect: false },
+            { text: 'キャッサバフライ', isCorrect: false },
+            { text: 'ポレンタフライ', isCorrect: false }
+          ],
+          explanation: 'パニス（Panisse）はイタリア・ジェノヴァ／ピエモンテ由来の南仏伝統料理で、ひよこ豆粉を練って成形し、外はカリッと中はクリーミーに揚げます。'
+        },
+        {
+          lesson: '第3章',
+          q: 'ファストフード標準規格である「シューストリング／アリュメット」と、カフェ・レストラン万能基準の「レギュラー／ストレート」の標準断面寸法の組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: 'シューストリング：6–7 mm ／ レギュラー：9–10 mm', isCorrect: true },
+            { text: 'シューストリング：4 mm ／ レギュラー：6–7 mm', isCorrect: false },
+            { text: 'シューストリング：9–10 mm ／ レギュラー：12–13 mm', isCorrect: false },
+            { text: 'シューストリング：12–13 mm ／ レギュラー：19–22 mm', isCorrect: false }
+          ],
+          explanation: 'シューストリング（1/4インチ）は6–7 mm、レギュラー／ストレート（3/8インチ）は9–10 mmです。4 mmはポム・パイユ、12–13 mmはベルギー・フリッツです。'
+        },
+        {
+          lesson: '第3章',
+          q: '長めで太く、芋の甘みと保温性が高い「ベルギー・フリッツ」の標準断面寸法（1/2インチ）として正しいものはどれか。',
+          choices: [
+            { text: '12–13 mm', isCorrect: true },
+            { text: '4 mm', isCorrect: false },
+            { text: '6–7 mm', isCorrect: false },
+            { text: '25–30 mm', isCorrect: false }
+          ],
+          explanation: 'ベルギー・フリッツの標準断面寸法は12–13 mm（1/2インチ）で、専門店（フリッツコット）の基準です。ステーキフライは12–19 mmです。'
+        },
+        {
+          lesson: '第3章',
+          q: '波型スライサーで1回スライスするごとに90度回転させて格子窓を作り、表面積最大級でディップやローディッドの土台に適したカットはどれか。',
+          choices: [
+            { text: 'ワッフル／ゴーフレット', isCorrect: true },
+            { text: 'クリンクルカット', isCorrect: false },
+            { text: 'ポム・パイユ', isCorrect: false },
+            { text: 'コテージフライ', isCorrect: false }
+          ],
+          explanation: 'ワッフル／ゴーフレットは波型刃で90度ずつ回転させて格子状に切るため表面積が非常に大きく、ソース保持やローディッド土台に最適です。'
+        },
+        {
+          lesson: '第3章',
+          q: '螺旋カットの「トルネードポテト」について、2006年に専用機を考案し2007年に韓国・明洞で展開して世界普及させた人物は誰か。',
+          choices: [
+            { text: '李鳳九（Lee Bong-gu）氏', isCorrect: true },
+            { text: 'レイ・L・ダンラップ氏', isCorrect: false },
+            { text: 'ピーター・ブリンクワース氏', isCorrect: false },
+            { text: 'ヘストン・ブルメンタール氏', isCorrect: false }
+          ],
+          explanation: 'トルネードポテトは2006年に韓国の李鳳九（Lee Bong-gu）氏が専用機を考案し、2007年に明洞で展開して世界中に普及しました（先行例として1997年メキシコの記録あり）。'
+        },
+        {
+          lesson: '第3章',
+          q: '1949年にアイダホ州のグリッグ兄弟（Ore-Ida創業者）が発明した、刻み芋を円筒形に再成形して揚げる製品はどれか。',
+          choices: [
+            { text: 'テイタートッツ', isCorrect: true },
+            { text: 'ロングポテト', isCorrect: false },
+            { text: 'ラスパタット', isCorrect: false },
+            { text: 'サイドワインダー', isCorrect: false }
+          ],
+          explanation: 'テイタートッツは1949年にオレアイダ創業者グリッグ兄弟が、フライドポテト加工時の端材（刻み芋）を有効活用するために発明した再成形フライです。'
+        },
+        {
+          lesson: '第6章',
+          q: 'ベルギーの専門店（フリッツコット）で定番の盛り付け容器と、フランスのビストロ国民食「ステック・フリット」に関する記述として正しいものはどれか。',
+          choices: [
+            { text: 'ベルギーは紙コーンに盛り付けマヨネーズ系ソースを添え、フランスではロラン・バルトが『神話作用』でフリッツを「フランスらしさ」の記号と論じた', isCorrect: true },
+            { text: 'ベルギーでは食パンに挟んで供され、フランスではピーナッツソースと生玉ねぎを掛ける', isCorrect: false },
+            { text: 'ベルギーでは極細4 mmが標準で、フランスでは牛肉と白米を醤油で炒め合わせる', isCorrect: false },
+            { text: 'ベルギーでは酢漬けの柔らかい芋を使い、フランスでは卵と干し鱈で綴じる', isCorrect: false }
+          ],
+          explanation: 'ベルギーでは紙コーン＋マヨネーズ等卵黄乳化ソースが定番で、フランスのステック・フリットはロラン・バルト『神話作用』でも「フランスらしさ（Frenchness）」の記号として論じられました。'
+        },
+        {
+          lesson: '第6章',
+          q: 'カナダ・ケベック州発祥のローディッド料理「プーティン」の基本3要素として正しい組み合わせはどれか。',
+          choices: [
+            { text: '手切りポテト ＋ フレッシュ・チーズカード ＋ 熱々グレービー', isCorrect: true },
+            { text: 'ポテト ＋ ケバブ肉 ＋ ガーリック・BBQ・チリの3種ソース', isCorrect: false },
+            { text: 'ポテト ＋ パルメザンチーズ ＋ トマトケチャップ', isCorrect: false },
+            { text: 'ポテト ＋ ソーセージ ＋ 生クリーム', isCorrect: false }
+          ],
+          explanation: 'プーティンは手切りポテト、製造24時間以内のキュッキュッ鳴るフレッシュ・チーズカード、熱々のグレービーソースの3要素が基本です。'
+        },
+        {
+          lesson: '第6章',
+          q: '英国のパン包摂型料理「チップ・バティ」の正統な作り方として正しいものはどれか。',
+          choices: [
+            { text: '焼いていない柔らかい白食パンに有塩バターを塗り、塩とモルトビネガーを振った太切りチップスを挟む', isCorrect: true },
+            { text: 'こんがり焼いたトーストに極細シューストリングとマヨネーズを挟む', isCorrect: false },
+            { text: 'バゲット半分にフリカンデルとフリッツとサムライソースを挟む', isCorrect: false },
+            { text: '4分の1斤の角食パンをくり抜いてカレーソースとポテトを詰める', isCorrect: false }
+          ],
+          explanation: '英国のチップ・バティは「焼かない柔らかい白食パン＋有塩バター＋塩＆モルトビネガーの太切りチップス」が正統です。バゲットはベルギーのミトライエット、角食パンくり抜きは南アフリカのコタです。'
+        },
+        {
+          lesson: '第6章',
+          q: 'ペルーの料理「ロモ・サルタード」はどの料理アーキテクチャに分類され、何が必ず両立して供されるか。',
+          choices: [
+            { text: '炒め・卵・鍋統合型 ／ フライドポテトと白米を必ず両立させる', isCorrect: true },
+            { text: '単体・ディップ型 ／ 紙コーンとアリオリソースを添える', isCorrect: false },
+            { text: 'パン包摂型 ／ 揚げパンとモッツァレラチーズを挟む', isCorrect: false },
+            { text: 'パウダー調味型 ／ 梅パウダーとサツマイモを使う', isCorrect: false }
+          ],
+          explanation: 'ロモ・サルタードは19世紀後半の中華移民（チファ）由来で、牛肉・野菜を醤油と酢で強火炒めし、フライドポテトと白米を必ず同じ皿で両立させる「炒め・卵・鍋統合型」の代表例です。'
+        },
+        {
+          lesson: '第6章',
+          q: '「パウダー調味型」が調理科学的に優れている理由は「水分活性を上げずに強烈な味を付与できる」点にある。次のパウダー文化と発祥国・地域の組み合わせのうち正しいものはどれか。',
+          choices: [
+            { text: 'チキンソルト：オーストラリア ／ 甘梅薯條：台湾 ／ ふるポテ・シャカシャカ：日本', isCorrect: true },
+            { text: 'チキンソルト：英国 ／ 甘梅薯條：フィリピン ／ Potato Corner：ドイツ', isCorrect: false },
+            { text: 'オールドベイ：ベルギー ／ チキンソルト：カナダ ／ 甘梅薯條：韓国', isCorrect: false },
+            { text: 'タヒン・チャモイ：オランダ ／ チキンソルト：南アフリカ ／ ふるポテ：米国', isCorrect: false }
+          ],
+          explanation: 'チキンソルトは1970年代のオーストラリア、甘梅薯條は台湾（サツマイモ＋梅パウダー）、シャカシャカ・ふるポテは日本、Potato Cornerはフィリピン、タヒン・チャモイはメキシコです。'
+        }
+      ],
+
+      grade2: [
+        {
+          lesson: '第2章',
+          q: '加工用ジャガイモの適正スペックにおいて、「フライドポテト（Chips & fries）」の標準基準（乾物率・デンプン含量・還元糖上限）の組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: '乾物率 20–22%、デンプン含量 14–16%、還元糖 0.3%未満', isCorrect: true },
+            { text: '乾物率 21–25%、デンプン含量 15–19%、還元糖 0.25%以下', isCorrect: false },
+            { text: '乾物率 15–17%、デンプン含量 10–12%、還元糖 0.5%以下', isCorrect: false },
+            { text: '乾物率 26–30%、デンプン含量 20–24%、還元糖 1.0%未満', isCorrect: false }
+          ],
+          explanation: 'フライドポテトの適正指標は「乾物率20–22%（冷凍加工目安20–25%）、デンプン含量14–16%、還元糖0.3%未満（許容上限0.4%未満）」です。21–25%・15–19%・0.25%以下はポテトチップス用です。'
+        },
+        {
+          lesson: '第3章',
+          q: '約3 mmの楕円スライスを低温（150 °C前後）で5〜8分揚げて表面をシールし、休止後に高温（190 °C前後）で蒸気膨張させて中空風船状にするフランスの古典的高難度技法はどれか。',
+          choices: [
+            { text: 'ポム・スフレ', isCorrect: true },
+            { text: 'ポム・パイユ', isCorrect: false },
+            { text: 'ポム・ポン・ヌフ', isCorrect: false },
+            { text: 'サイドワインダー', isCorrect: false }
+          ],
+          explanation: 'ポム・スフレは熟練シェフでも成功率が60–80%前後とされる高難度技法で、低温シールと高温蒸気膨張の2段階加熱によって中空に膨らませます。'
+        },
+        {
+          lesson: '第3章',
+          q: 'オランダ発祥の再成形フライ「ラスパタット」の標準的な配合・揚げ条件として正しいものはどれか。',
+          choices: [
+            { text: '乾燥芋粉1 kgに冷水1.7–1.8 Lを混ぜ、押出機から175 °Cで90–100秒揚げる', isCorrect: true },
+            { text: '生芋1 kgをすりおろして熱湯1 Lを加え、140 °Cで6分揚げる', isCorrect: false },
+            { text: 'マッシュポテトに片栗粉50%を練り込み、190 °Cで5分揚げる', isCorrect: false },
+            { text: '乾燥芋粉1 kgに牛脂1 kgを混ぜ、冷凍後に160 °Cで3分揚げる', isCorrect: false }
+          ],
+          explanation: 'ラスパタットは乾燥芋粉（卵白粉等配合）1 kgに冷水1.7–1.8 Lを混ぜて押出機からダイスを通し、175 °Cで90–100秒揚げます。常温1年保存・高歩留まり（1 kgから13–15食分）が特徴です。'
+        },
+        {
+          lesson: '第3章',
+          q: '日本の屋台で人気の「ロングポテト」が「外カリッ、中もちもち」という独特の弾力を生む最大の理由は何か。',
+          choices: [
+            { text: '潰した芋や乾燥マッシュに多めの片栗粉や卵白を練り込み、デンプン糊化による弾力を生むため', isCorrect: true },
+            { text: '18%未満の低乾物率のジャガイモを1本ずつ手作業で削り出すため', isCorrect: false },
+            { text: '120 °C以下の超低温で20分間ゆっくり素揚げするため', isCorrect: false },
+            { text: '揚げた後に酢酸と冷水へ浸けて表面を軟化させるため', isCorrect: false }
+          ],
+          explanation: 'ロングポテトは潰した芋や乾燥マッシュに多めの片栗粉や卵白を練り込んで長尺成形し揚げることで、デンプン糊化によるモチモチした弾力とカリッとした外皮を両立します。'
+        },
+        {
+          lesson: '第4章',
+          q: '理想のフライドポテトの二重構造（ガラス状クラストと細胞質コア）において、クラストの成長則と、サクサク感を維持できる水分活性（aw）の臨界上限の組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: '揚げ時間の平方根に比例して成長 ／ 水分活性 aw 約0.45', isCorrect: true },
+            { text: '揚げ時間の2乗に比例して成長 ／ 水分活性 aw 約0.85', isCorrect: false },
+            { text: '揚げ時間に反比例して成長 ／ 水分活性 aw 約0.15', isCorrect: false },
+            { text: '揚げ時間に関係なく一定 ／ 水分活性 aw 約0.93', isCorrect: false }
+          ],
+          explanation: 'クラスト厚さは揚げ時間の平方根に比例して成長し、カリカリ感を決めるのは総水分減少量より水分減少速度（急峻な水分勾配）です。水分活性が約0.45を超えるとガラス転移によりゴム状に軟化します。'
+        },
+        {
+          lesson: '第4章',
+          q: 'ベルギー式「二度揚げ」の標準的な温度・時間・休止プロセスの組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: '1次揚げ130–145 °C（5–6分）→ 30分以上放冷・水分平衡化 → 2次揚げ170–180 °C（3–4分）', isCorrect: true },
+            { text: '1次揚げ180–190 °C（2分）→ 直ちに氷水冷却 → 2次揚げ130 °C（6分）', isCorrect: false },
+            { text: '1次揚げ100 °C（20分）→ 冷凍1時間 → 2次揚げ150 °C（5分）', isCorrect: false },
+            { text: '1次揚げ175 °C（90秒）→ 放冷なし → 2次揚げ175 °C（90秒）', isCorrect: false }
+          ],
+          explanation: 'ベルギー式二度揚げは130–145 °Cで5–6分揚げて中心糊化と脱水を行い、30分以上の放冷で内部と表面の水分を平衡化させた後、170–180 °Cで3–4分仕上げ揚げします。'
+        },
+        {
+          lesson: '第4章',
+          q: 'ヘストン・ブルメンタール式「三度揚げ（Triple-Cooked Chips）」の工程順序として正しいものはどれか。',
+          choices: [
+            { text: '崩れる寸前まで下茹で（20–25分）→ 蒸気抜き＆冷凍（1時間以上）→ 1次揚げ130–140 °C → 再冷凍（1時間以上）→ 2次揚げ180–190 °C', isCorrect: true },
+            { text: '1次揚げ180 °C → 下茹で25分 → 冷蔵4 °C保存 → 2次揚げ140 °C → モルトビネガー浸漬', isCorrect: false },
+            { text: '冷凍2時間 → 60 °Cブランチング → SAPP浸漬 → 175 °Cで90秒揚げ', isCorrect: false },
+            { text: '下茹で5分 → 150 °Cで5分揚げ → 放冷30分 → 190 °Cで蒸気膨張', isCorrect: false }
+          ],
+          explanation: 'ブルメンタール式は「下茹で（20–25分）→冷凍（1時間以上）→低温1次揚げ（130–140 °C、約5分）→再冷凍（1時間以上）→高温2次揚げ（180–190 °C、5–7分）」によりガラス状クラストとふわふわの芯を作ります。'
+        },
+        {
+          lesson: '第4章',
+          q: '産業用冷凍パーフライの製造工程で、60–80 °CのブランチングやSAPP（ピロリン酸ナトリウム）処理を行った後、急速冷凍する際の中心温度と保管温度の基準はどれか。',
+          choices: [
+            { text: '急速冷凍：中心温度 -12 °C以下 ／ 保管：-18 °C', isCorrect: true },
+            { text: '急速冷凍：中心温度 -2 °C以下 ／ 保管：-5 °C', isCorrect: false },
+            { text: '急速冷凍：中心温度 -40 °C以下 ／ 保管：4 °C', isCorrect: false },
+            { text: '急速冷凍：中心温度 0 °C以下 ／ 保管：10 °C', isCorrect: false }
+          ],
+          explanation: '産業用冷凍パーフライではブランチング・SAPP処理・熱風乾燥・パーフライの後、中心温度 -12 °C以下に急速冷凍し、-18 °Cで保管します。'
+        },
+        {
+          lesson: '第4章',
+          q: 'デリバリー時の蒸気結露による軟化を防ぐ「透明クリアコート技術」の効果と、1990年7月まで米国マクドナルドが使用していた揚げ油配合の組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: '密閉袋内でも20–30分（一部製品40分以上）クリスピー保持 ／ 牛脂93%＋綿実油7%', isCorrect: true },
+            { text: '密閉袋内で5分間だけ保持 ／ 牛脂50%＋オリーブ油50%', isCorrect: false },
+            { text: '密閉袋内で2時間保持 ／ ピーナッツ油80%＋パーム油20%', isCorrect: false },
+            { text: '密閉袋内では効果なし ／ キャノーラ油93%＋大豆油7%', isCorrect: false }
+          ],
+          explanation: '加工デンプンや米粉等の透明クリアコートは密閉袋内でも20–30分（格子製品等で40分以上）サクサク感を保持します。米国マクドナルドは1990年7月まで「牛脂93%＋綿実油7%」を使用していました。'
+        },
+        {
+          lesson: '第4章',
+          q: 'オハイオ州立大学の研究（2007年）で塩の付着率を最も左右するとされた要因と、ジャガイモの遊離グルタミン酸と肉・チーズ等の核酸（IMP/GMP）が結合した際の旨味増幅倍率の組み合わせはどれか。',
+          choices: [
+            { text: '表面油膜量（次いで粒径） ／ 単独時の7〜8倍', isCorrect: true },
+            { text: '揚げ時間（次いで室温） ／ 単独時の1.5〜2倍', isCorrect: false },
+            { text: '塩の産地（次いで海抜） ／ 単独時の20〜30倍', isCorrect: false },
+            { text: 'ジャガイモの品種（次いで形状） ／ 増幅せず変化なし', isCorrect: false }
+          ],
+          explanation: '塩の付着率を最も左右するのは「表面油膜量」、次いで「粒径」です。またジャガイモの遊離グルタミン酸とIMP/GMPが受容体上で結びつくと旨味は単独時の7〜8倍に増幅します。'
+        },
+        {
+          lesson: '第5章',
+          q: 'ジャガイモの天然毒素（ソラニン・チャコニン）の管理について、誤っている記述はどれか。',
+          choices: [
+            { text: '170 °C以上の揚げ油で加熱すれば完全に無毒化されるため、緑化した皮もそのまま揚げてよい', isCorrect: true },
+            { text: '光を遮断した通気性の良い暗所で、10 °C前後の涼しい場所に保管する', isCorrect: false },
+            { text: '家庭の一般的な皮むきで毒素の30–70%が低減されるが、芽と緑化部は厚く取り除く', isCorrect: false },
+            { text: '食べて苦味やえぐみを感じた場合は、一緒に調理した食材を含め直ちに喫食を中止する', isCorrect: false }
+          ],
+          explanation: 'ソラニン・チャコニンは茹でても分解せず、170 °C以上で分解が始まる報告はあるものの加熱による確実な低減は期待できません。必ず芽と緑化部を完全に除去し、苦味・えぐみがあれば食べないことが鉄則です。'
+        },
+        {
+          lesson: '第5章',
+          q: 'アクリルアミドの生成温度条件と、4大低減対策に含まれないものの組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: '120 °C以上でアスパラギンと還元糖が反応 ／ 対策に含まれないもの：8 °C以下の冷蔵庫で長期保存すること', isCorrect: true },
+            { text: '80 °C以上でデンプンと塩が反応 ／ 対策に含まれないもの：水さらし・下茹で', isCorrect: false },
+            { text: '120 °C以上でアスパラギンと還元糖が反応 ／ 対策に含まれないもの：明るい黄金色で引き上げること', isCorrect: false },
+            { text: '180 °C以上で油と水分が反応 ／ 対策に含まれないもの：低温140 °C→仕上げ170 °Cの二度揚げ', isCorrect: false }
+          ],
+          explanation: 'アクリルアミドは120 °C以上の加熱でアスパラギンと還元糖が反応して生成します。8 °C以下の冷蔵保存は「低温糖化」を招き還元糖が増えるため、4大低減対策では逆に「避けるべきこと」とされています。'
+        },
+        {
+          lesson: '第5章',
+          q: 'EU規則（2017/2158）が定めるアクリルアミドのベンチマークレベルとして、提供直前のフライドポテトとポテトチップス類の組み合わせで正しいものはどれか。',
+          choices: [
+            { text: 'フライドポテト：500 μg/kg ／ ポテトチップス類：750 μg/kg', isCorrect: true },
+            { text: 'フライドポテト：750 μg/kg ／ ポテトチップス類：500 μg/kg', isCorrect: false },
+            { text: 'フライドポテト：150 μg/kg ／ ポテトチップス類：300 μg/kg', isCorrect: false },
+            { text: 'フライドポテト：1,000 μg/kg ／ ポテトチップス類：1,500 μg/kg', isCorrect: false }
+          ],
+          explanation: '2018年4月適用のEU規則2017/2158では、提供直前のフライドポテトが500 μg/kg、ポテトチップス類が750 μg/kgに設定されています。'
+        },
+        {
+          lesson: '第5章',
+          q: '日本の旧「弁当及びそうざいの衛生規範」（現在HACCP手引書等で引用）における揚げ油の交換目安「酸価（AV）」および「カルボニル価（CV）」の数値の組み合わせはどれか。',
+          choices: [
+            { text: '酸価（AV）：2.5 ／ カルボニル価（CV）：50', isCorrect: true },
+            { text: '酸価（AV）：1.0 ／ カルボニル価（CV）：24', isCorrect: false },
+            { text: '酸価（AV）：5.0 ／ カルボニル価（CV）：100', isCorrect: false },
+            { text: '酸価（AV）：3.0 ／ カルボニル価（CV）：30', isCorrect: false }
+          ],
+          explanation: '旧「弁当及びそうざいの衛生規範」の交換目安は、酸価（AV）が2.5、カルボニル価（CV）が50です（即席めん法令規格のAVは3超不可・POV30超不可）。'
+        },
+        {
+          lesson: '第5章',
+          q: '揚げ油の劣化を網羅的に判定する国際標準指標「総極性化合物（TPM）」について、ドイツ・フランス・オーストリアの法的廃棄基準の組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: 'ドイツ：24% ／ フランス：25% ／ オーストリア：27%', isCorrect: true },
+            { text: 'ドイツ：15% ／ フランス：20% ／ オーストリア：24%', isCorrect: false },
+            { text: 'ドイツ：27% ／ フランス：25% ／ オーストリア：24%', isCorrect: false },
+            { text: 'ドイツ：30% ／ フランス：35% ／ オーストリア：40%', isCorrect: false }
+          ],
+          explanation: '総極性化合物（TPM）はドイツ24%、フランス25%、オーストリア27%が法的廃棄基準です（日本でも測定器メーカー推奨目安は24%前後）。'
+        },
+        {
+          lesson: '第5章',
+          q: '揚げ油の日常点検で確認すべき「4つの官能異常」の組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: '色の濃化、魚臭・刺激臭、粘度の増加、消えにくい細かい泡立ち', isCorrect: true },
+            { text: '色の白濁、甘いバニラ臭、粘度の低下、大きな水滴の飛散', isCorrect: false },
+            { text: '透明度の向上、無臭化、結晶化、煙の完全消失', isCorrect: false },
+            { text: '緑色への変色、酸っぱい酢の匂い、分離沈殿、泡の消失', isCorrect: false }
+          ],
+          explanation: '現場では数値測定に加えて「色の濃化」「魚臭・刺激臭」「粘度の増加」「消えにくい細かい泡立ち」の4つの官能異常を日常点検します。'
+        },
+        {
+          lesson: '第5章',
+          q: 'USDA『Frozen French Fried Potatoes Standards』における「U.S. Grade A（Fancy）」の合計点数基準と、USDAカラーチャートでGrade A不可とされる番号の組み合わせはどれか。',
+          choices: [
+            { text: '90点以上 ／ No. 4（Dark）はGrade A不可', isCorrect: true },
+            { text: '80点以上 ／ No. 3（Medium）以上がGrade A不可', isCorrect: false },
+            { text: '95点以上 ／ No. 0（Extra Light）がGrade A不可', isCorrect: false },
+            { text: '75点以上 ／ カラー制限はない', isCorrect: false }
+          ],
+          explanation: 'USDA Grade A（Fancy）は100点満点中90点以上が必要で、カラーチャートNo. 0〜No. 3までが許容範囲、No. 4（Dark）はGrade A不可です（Grade Bは80点以上）。'
+        },
+        {
+          lesson: '第6章',
+          q: '世界のフライドポテト料理のうち、2003年にオランダで誕生し、ポテト・シャワルマ・チーズ・サラダ・ガーリック＆サンバルソースを重ねる料理はどれか。',
+          choices: [
+            { text: 'カプサロン', isCorrect: true },
+            { text: 'ハラール・スナック・パック（HSP）', isCorrect: false },
+            { text: 'スパイスバッグ', isCorrect: false },
+            { text: 'ミトライエット', isCorrect: false }
+          ],
+          explanation: 'カプサロンは2003年オランダ発のローディッド料理（理髪師が注文したことに由来）です。HSPは豪州、スパイスバッグはアイルランド、ミトライエットはベルギーです。'
+        },
+        {
+          lesson: '第7章',
+          q: 'ザンピーニとスペンス（2004/2005年）の食品音響学実験において、同一のチップスをより「サクサクで新鮮」と知覚させるために増幅した咀嚼音の周波数帯域はどれか。',
+          choices: [
+            { text: '2–20 kHz', isCorrect: true },
+            { text: '20–200 Hz', isCorrect: false },
+            { text: '500–1,000 Hz', isCorrect: false },
+            { text: '40–80 kHz（超音波域）', isCorrect: false }
+          ],
+          explanation: 'クリスピー食品の破断音は主に5 kHz以上に分布し、ザンピーニとスペンスの実験では咀嚼音の2–20 kHz帯域を増幅しただけで鮮度とサクサク感の評価が向上しました。'
+        },
+        {
+          lesson: '第7章',
+          q: 'マイスター官能評価プロトコルにおいて、指で軽く持ち上げて曲げたときにぐにゃりと曲がらず「パキッ」ときれいに二つに折れる（Snaps cleanly）状態を確かめるテストはどれか。',
+          choices: [
+            { text: 'ベンドテスト', isCorrect: true },
+            { text: 'フライ・ファティーグ検査', isCorrect: false },
+            { text: '塩析テスト', isCorrect: false },
+            { text: 'TPM判定テスト', isCorrect: false }
+          ],
+          explanation: 'ベンドテストは触覚・物理評価として最適脱水クラストを確認する方法です。時間経過で硬さが抜け噛み切りにくくなる現象の計測はフライ・ファティーグ検知です。'
+        }
+      ],
+
+      grade1: [
+        {
+          lesson: '第1章',
+          q: 'フライドポテト史における「先行記録とベルギーへの伝播」に関して、年代と出来事の組み合わせが正しいものはどれか。',
+          choices: [
+            { text: 'スペインで1673年にpapas fritasの記録 → パリでは1775年・1795年の料理書に記録 → 1838年リエージュの移動遊園地や1848年頃フリッツ氏を通じてベルギーへ定着', isCorrect: true },
+            { text: 'ベルギーで1680年にムーズ川で発明 → 1781年にパリへ逆輸出 → 1838年にスペインへ伝播', isCorrect: false },
+            { text: 'フランスで1673年にオノレ・ジュリアンが発明 → 1735年に英国へ伝播 → 1848年に米国で冷凍化', isCorrect: false },
+            { text: '米国で1775年にジェファーソンが発明 → 1795年にフランスへ逆輸入 → 1910年にベルギーで専門店誕生', isCorrect: false }
+          ],
+          explanation: 'スペインの1673年記録、パリの1775年・1795年料理書を経て、現代型の棒状ディープフライはパリ露天商文化で形作られ、1838年リエージュの移動遊園地や1848年頃のフリッツ氏（Mr. Fritz）を通じてベルギーへ定着しました。'
+        },
+        {
+          lesson: '第1章',
+          q: '欧州各言語におけるフライドポテトの呼称の組み合わせとして、正しいものはどれか。',
+          choices: [
+            { text: 'オランダ南部：Friet ／ オランダ北部：Patat ／ チェコ：Hranolky ／ フィンランド：Ranskalaiset perunat', isCorrect: true },
+            { text: 'オランダ南部：Patat ／ オランダ北部：Friet ／ ポーランド：Hranolky ／ イタリア：Frytki', isCorrect: false },
+            { text: 'ドイツ：Crisps ／ スペイン本土：Papas fritas ／ 英国：French fries', isCorrect: false },
+            { text: 'フランス：Pommes ／ ポーランド：Patatine fritte ／ チェコ：Frytki', isCorrect: false }
+          ],
+          explanation: 'オランダは河川を境に南部がFriet・北部がPatatと呼び分けます。チェコはHranolky、ポーランドはFrytki、イタリアはPatatine fritte、フィンランドはRanskalaiset perunatです。'
+        },
+        {
+          lesson: '第2章',
+          q: '加工用ジャガイモ3用途（フライドポテト・ポテトチップス・乾燥ポテト）の還元糖上限基準の正しい並びはどれか。',
+          choices: [
+            { text: 'フライドポテト：0.3%未満 ／ ポテトチップス：0.25%以下 ／ 乾燥ポテト：0.5%以下', isCorrect: true },
+            { text: 'フライドポテト：0.5%以下 ／ ポテトチップス：0.3%未満 ／ 乾燥ポテト：0.25%以下', isCorrect: false },
+            { text: 'フライドポテト：0.25%以下 ／ ポテトチップス：0.5%以下 ／ 乾燥ポテト：0.3%未満', isCorrect: false },
+            { text: '3用途すべて一律 0.4%未満', isCorrect: false }
+          ],
+          explanation: '還元糖の上限基準は「フライドポテト：0.3%未満（許容上限0.4%未満）」「ポテトチップス：0.25%以下（別基準0.2%未満）」「乾燥ポテト：0.5%以下」です。'
+        },
+        {
+          lesson: '第2章',
+          q: 'ラセット・バーバンクに続く北米の次世代品種および欧州の加工主力品種の組み合わせとして正しいものはどれか。',
+          choices: [
+            { text: '北米次世代：レンジャー・ラセット、シェポディ、ウマティラ／クリアウォーター・ラセット ／ 欧州主力：イノベーター、フォンターヌ、アグリア、マーキース', isCorrect: true },
+            { text: '北米次世代：マリス・パイパー、ビンチェ ／ 欧州主力：トヨシロ、ホッカイコガネ', isCorrect: false },
+            { text: '北米次世代：イノベーター、アグリア ／ 欧州主力：シェポディ、レンジャー・ラセット', isCorrect: false },
+            { text: '北米次世代：ホッカイコガネ、マーキース ／ 欧州主力：ウマティラ・ラセット、トヨシロ', isCorrect: false }
+          ],
+          explanation: '北米次世代品種は低温糖化耐性のレンジャー・ラセット、早生・低還元糖のシェポディ、節水・耐病性のウマティラ／クリアウォーター・ラセット。欧州主力はイノベーター、フォンターヌ、アグリア、マーキース等です。'
+        },
+        {
+          lesson: '第2章',
+          q: '非ジャガイモ系フォーマットの3分類（①他芋・根菜系、②豆・穀物ペースト成形系、③チーズ・野菜衣揚げ系）に関する記述として誤っているものはどれか。',
+          choices: [
+            { text: '中南米のキャッサバ（ユカ）は下茹でせずに生から高温190 °Cで直揚げするのが唯一の基本法である', isCorrect: true },
+            { text: 'ハルミチーズフライは焼いても溶け崩れにくいチーズの特性を活かしたメニューである', isCorrect: false },
+            { text: 'トウモロコシ粉を使ったポレンタフライや豆腐フライはペースト・成形や非芋系の拡張例に含まれる', isCorrect: false },
+            { text: 'ポートベロマッシュルームやアボカド、ズッキーニ、インゲン等にパン粉衣を付けて揚げるスタイルがある', isCorrect: false }
+          ],
+          explanation: 'キャッサバ（ユカ）は「下茹で後に揚げる」のが基本です（生での直揚げではありません）。他の選択肢は第2章2.3の記述通りです。'
+        },
+        {
+          lesson: '第3章',
+          q: '業務用冷凍フライドポテトの長さ等級に関して、オランダFlevoTrade社のAAグレードの基準として正しいものはどれか。',
+          choices: [
+            { text: '50 mm超が75%以上、うち75 mm超が25%以上', isCorrect: true },
+            { text: '50 mm超が50%以上、うち75 mm超が10%以上', isCorrect: false },
+            { text: '75 mm超が75%以上、うち100 mm超が25%以上', isCorrect: false },
+            { text: '30 mm超が90%以上、うち50 mm超が50%以上', isCorrect: false }
+          ],
+          explanation: '商業流通では長さ比率が厳格に管理されており、FlevoTrade社のAAグレード基準は「50 mm超が75%以上、うち75 mm超が25%以上」です（米Simplot社のPXLF規格等もあります）。'
+        },
+        {
+          lesson: '第3章',
+          q: '立体カット系および再成形系の記述として、正しいものはどれか。',
+          choices: [
+            { text: '厚衣を纏う米北西部の「ジョジョ」、円盤厚切りの「コテージフライ」があり、オランダの「ラスパタット」は乾燥芋粉1 kgから13–15食分と高歩留まりである', isCorrect: true },
+            { text: '「ジョジョ」は極細4 mmの装飾用であり、「コテージフライ」は波型刃を90度回して作る格子状ポテトである', isCorrect: false },
+            { text: '「ラスパタット」は要冷凍-18 °Cで賞味期限7日間のみ、1 kgから3〜4食分しか取れない', isCorrect: false },
+            { text: '「サイドワインダー」は2006年に韓国・明洞で考案された螺旋串刺しポテトである', isCorrect: false }
+          ],
+          explanation: 'ジョジョは厚衣を纏うくし切り（米北西部）、コテージフライは円盤厚切りです。ラスパタットは常温1年保存・1 kgから13–15食分という高歩留まりが特徴です。サイドワインダーはシンプロット社開発のねじれカットです。'
+        },
+        {
+          lesson: '第4章',
+          q: '高温油中でのフライドポテトの物理変化に関する記述として、最も正確なものはどれか。',
+          choices: [
+            { text: '油中では100 °Cの蒸発前線が内部へ進行し、カリカリ感を決めるのは総水分減少量よりも水分減少速度（急峻な水分勾配）である', isCorrect: true },
+            { text: '油中では180 °Cの蒸発前線が中心まで一瞬で到達するため、水分勾配は形成されない', isCorrect: false },
+            { text: 'カリカリ感は総水分減少量のみで決まり、100 °Cで長時間乾燥させたものと急激に脱水したものは同一食感になる', isCorrect: false },
+            { text: '水が可塑剤として働くのは水分活性0.10以下のときであり、それ以上でガラス転移して硬くなる', isCorrect: false }
+          ],
+          explanation: '高温油中では100 °Cの蒸発前線が内部へ進行し、急峻な水分勾配（水分減少速度）がガラス状クラストのカリカリ感を決めます。水が可塑剤になると「ガラス状態→柔軟なゴム状態」へ転移します。'
+        },
+        {
+          lesson: '第4章',
+          q: '産業用冷凍パーフライにおいて、仕上げ揚げ時に表面から細かい衣や屑（「ダスト」）が剥離しやすくなる物理的メカニズムはどれか。',
+          choices: [
+            { text: '急速冷凍時、低水分・高溶質濃度のクラストは未凍結のまま残り、凍結膨張するコアから引張応力を受けて微細亀裂を生じるため', isCorrect: true },
+            { text: '60–80 °Cのブランチング時にジャガイモの細胞壁が完全に炭化するため', isCorrect: false },
+            { text: '保管温度-18 °Cでは水分がすべて昇華し、クラストが粉末に分解されるため', isCorrect: false },
+            { text: 'SAPP（変色防止剤）が揚げ油の酸化を促進し、表面を溶かすため', isCorrect: false }
+          ],
+          explanation: '冷凍時、水分が少なく溶質濃度が高いクラストは未凍結のまま残り、氷になって膨張するコアから引張応力を受けて微細亀裂が入ります。これが「ダスト」剥離や独特食感の一因となります。'
+        },
+        {
+          lesson: '第4章',
+          q: '塩の調味科学およびWHO（2025年）ガイドラインに関する記述として正しいものはどれか。',
+          choices: [
+            { text: '細粒（100–700ミクロン）や微粉（50ミクロン未満）などの粒径が塩付着に関与し、塩析効果で疎水性香気成分を揮発させる。WHOは2025年にカリウム置換による低ナトリウム代替塩ガイドラインを発出した', isCorrect: true },
+            { text: '粗塩（2,000ミクロン以上）が最も付着率が高く、塩はメイラード香気成分を閉じ込めて揮発を抑える', isCorrect: false },
+            { text: 'WHOは2025年にナトリウム摂取を増やすためカリウム使用を全面禁止するガイドラインを発出した', isCorrect: false },
+            { text: '塩化ナトリウムは甘味と旨味を抑制し、苦味だけを増幅させる作用を持つ', isCorrect: false }
+          ],
+          explanation: '塩は苦味を抑えて甘味・旨味を引き立て、塩析効果（salting-out）でメイラード反応由来の疎水性香気成分を揮発させます。2025年のWHOガイドラインはカリウム置換による低ナトリウム代替塩を推奨しています。'
+        },
+        {
+          lesson: '第4章',
+          q: '味覚・化学数値に関する組み合わせとして、すべて正しいものはどれか。',
+          choices: [
+            { text: 'ジャガイモ遊離グルタミン酸：180–246 mg/100g ／ 旨味受容体：T1R1/T1R3 ／ トマトケチャップ：aw 0.93–0.936、pH 3.55–4.2 ／ マヨネーズ：pH 3.3–3.9', isCorrect: true },
+            { text: 'ジャガイモ遊離グルタミン酸：10–20 mg/100g ／ 旨味受容体：TRPV1 ／ トマトケチャップ：aw 0.45、pH 7.0 ／ マヨネーズ：pH 8.5', isCorrect: false },
+            { text: 'ジャガイモ遊離グルタミン酸：180–246 mg/100g ／ トマトケチャップ：aw 0.35–0.40 ／ マヨネーズ：pH 6.8', isCorrect: false },
+            { text: 'トマトケチャップはマルコム・グラッドウェルに「油脂界のワルツ」と評され、基本五味のうち塩味だけを持つ', isCorrect: false }
+          ],
+          explanation: '数値は第4章4.4の通り（二宮1998：180–246 mg/100g、受容体T1R1/T1R3、ケチャップaw 0.93–0.936・pH 3.55–4.2、マヨネーズpH 3.3–3.9）です。ケチャップは「料理界のエスペラント語」と評されました。'
+        },
+        {
+          lesson: '第5章',
+          q: '生ジャガイモ保管とソラニン・チャコニン対策の詳細基準について、正しいものはどれか。',
+          choices: [
+            { text: '20 °C以上で発芽・腐敗が促進されるため10 °C前後・遮光・通気保管とし、一般的な皮むき（1 mm厚むきで低濃度）で毒素の30–70%が低減される', isCorrect: true },
+            { text: '3 °Cの冷蔵庫で密閉保管すればソラニンも還元糖もゼロになる', isCorrect: false },
+            { text: '皮をむくと毒素が内部へ浸透するため、緑化部こそ皮付きのまま揚げるべきである', isCorrect: false },
+            { text: '芽は表面の先端1 mmだけ切れば根元を残しても安全である', isCorrect: false }
+          ],
+          explanation: '20 °C以上で発芽・腐敗が進み、8 °C以下では低温糖化が進むため10 °C前後の暗所通気保管が最適です。芽は根元周辺を含め完全にえぐり取り、緑化部は表皮直下まで厚くむきます。'
+        },
+        {
+          lesson: '第5章',
+          q: 'EU規則 2017/2158 が事業者等に義務付け・推奨しているアクリルアミド低減措置の具体例として正しい組み合わせはどれか。',
+          choices: [
+            { text: '色調ガイド（USDAカラー2相当の黄金色）、ピロリン酸ナトリウム（E450）、酵素アスパラギナーゼの活用', isCorrect: true },
+            { text: '色調ガイド（USDAカラー4相当の濃褐色）、亜硝酸ナトリウム、酵素アミラーゼの活用', isCorrect: false },
+            { text: '冷蔵4 °C保管の義務化、195 °C以上での長時間連続揚げ', isCorrect: false },
+            { text: '水さらし禁止、生芋へのグルコース直接コーティング', isCorrect: false }
+          ],
+          explanation: 'EU規則2017/2158ではベンチマークレベル500 μg/kgとともに、USDAカラー2相当の黄金色ガイドやピロリン酸ナトリウム（E450）、酵素アスパラギナーゼ等の低減措置が位置づけられています。'
+        },
+        {
+          lesson: '第5章',
+          q: '揚げ油の劣化基準および法制度の現状に関する記述として、正しいものはどれか。',
+          choices: [
+            { text: '日本の旧「弁当及びそうざいの衛生規範」は2021年6月に廃止され現在はHACCP自主管理だが業界手引書でAV2.5・CV50が引用される。また米国USDA調達基準ではFFA 1.5%以下とされる', isCorrect: true },
+            { text: '日本ではTPM 20%以上で法的営業停止処分となる罰則規定が2021年6月に新設された', isCorrect: false },
+            { text: '日本の油処理菓子指導要領ではAV 0.5超かつPOV 5超で廃棄と定められている', isCorrect: false },
+            { text: '即席めんの法令規格ではAV 5超不可、POV 50超不可と定められている', isCorrect: false }
+          ],
+          explanation: '旧規範は2021年6月に廃止されHACCP自主管理に移行しましたが、AV 2.5・CV 50が引き続き手引書で引用されます。即席めんはAV 3超不可・POV 30超不可、油処理菓子指導要領は「AV 3超かつPOV 30超不可／POV 50超不可」です。'
+        },
+        {
+          lesson: '第5章',
+          q: 'USDA『Frozen French Fried Potatoes Standards』の採点構造に関する記述として正しいものはどれか。',
+          choices: [
+            { text: '風味（Flavor）は非採点項目として前提条件に置かれ、色調（30点満点・Grade Aは27–30点）・サイズ均一性（20点満点・Grade Aは18–20点）・欠点・食感の4項目100点満点で評価し、制限規定（Limiting rule）も適用される', isCorrect: true },
+            { text: '風味が50点満点、色調が50点満点の計100点満点で評価し、合計90点以上なら各項目が0点でもGrade Aになる', isCorrect: false },
+            { text: 'サイズ均一性は非採点項目であり、色調はNo.4までがGrade Aの満点対象である', isCorrect: false },
+            { text: 'Grade Bは合計60点以上で認定され、Limiting ruleは適用されない', isCorrect: false }
+          ],
+          explanation: 'USDA規格は風味（非採点前提）＋4項目100点満点（色調30点・均一性20点・欠点・食感）で評価され、Grade Aは90点以上（色調27–30点、均一性18–20点）、Grade Bは80点以上で、各項目にLimiting ruleが適用されます。'
+        },
+        {
+          lesson: '第5章',
+          q: '【厨房トラブル複合診断】「最近、ポテトがいつもより黒っぽく焦げやすく苦味が出る。揚げ油は新しく替えたばかりでTPM 10%だが、冷蔵庫（3 °C）で1週間保管していた生ジャガイモを水さらしせず185 °Cで揚げていた」。原因と最優先の是正措置はどれか。',
+          choices: [
+            { text: '低温保管（3 °C）による低温糖化で還元糖が増加し、さらに水さらし省略と高温（185 °C）が重なって激しいメイラード反応・アクリルアミド生成リスクが起きている。保管を10 °C暗所へ移し、水さらし・下茹でと低温140 °C→170 °C二度揚げへ切り替える', isCorrect: true },
+            { text: '油のTPM 10%が法的廃棄基準を超えているため、油を全量交換して揚げ温度を200 °Cに上げる', isCorrect: false },
+            { text: '3 °C保管でソラニンが減った結果の現象なので、25 °Cの日向に1週間置いて糖分を増やす', isCorrect: false },
+            { text: '表面の水分が多すぎるため吸油しただけなので、冷蔵庫の温度を0 °Cに下げて凍らせてから揚げる', isCorrect: false }
+          ],
+          explanation: 'TPM 10%は新しい健全な油です。真因は8 °C以下（3 °C）での低温糖化による還元糖上昇＋水さらし省略＋185 °C高温加熱の複合であり、アクリルアミド低減4大対策に沿った是正が必要です。'
+        },
+        {
+          lesson: '第6章',
+          q: '世界のローディッド型料理と構成要素の組み合わせとして、正しいものはどれか。',
+          choices: [
+            { text: 'ニュージャージー「ディスコ・フライ」：グレービー＋モッツァレラ ／ チリ「チョリリャーナ」：牛肉・炒め玉ねぎ・卵 ／ 豪州「HSP（アデレード名AB）」：ケバブ肉＋チーズ＋ガーリック・BBQ・チリの3種ソース', isCorrect: true },
+            { text: 'NYロチェスター「ガーベッジ・プレート」：サマーセイボリー詰め物＋グレービー ／ オランダ「パタット・オールロフ」：メープルシロップ＋ベーコン', isCorrect: false },
+            { text: 'ニューファンドランド「ニューフィー・フライ」：マカロニサラダ＋肉 ／ ドイツ「ポメス・シュランケ」：黒ビールソース＋チーズカード', isCorrect: false },
+            { text: 'シンガポール「ソルテッドエッグ・フライ」：タロイモ＋梅パウダー ／ ペルー「サルチパパ」：干し鱈＋極細芋', isCorrect: false }
+          ],
+          explanation: 'ニューフィー・フライはサマーセイボリー風味パン詰め物＋グレービー、パタット・オールロフはピーナッツソース＋マヨ＋生玉ねぎ、ポメス・シュランケはケチャップ赤＋マヨ白、サルチパパはソーセージ＋アヒ／オリーブソースです。'
+        },
+        {
+          lesson: '第6章',
+          q: '世界の「パン包摂型」および「炒め・卵・鍋統合型」に関する記述として、誤っているものはどれか。',
+          choices: [
+            { text: '中国四川・雲南の「狼牙土豆（炸洋芋）」は、波切り芋を無味の塩水だけで茹でるシンプル料理であり、花椒や唐辛子は一切使わない', isCorrect: true },
+            { text: '南アフリカのギャツビー（1976年ケープタウン発）やコタ（Sphatlho）には、酢漬けで柔らかく仕上げるスラップ・チップスが使われる', isCorrect: false },
+            { text: 'タンザニアの「チプシ・マヤイ（ゼゲ）」はフライドポテト入りのオムレツであり、ケニアの「チップス・マサラ」はスパイス・トマトソース炒め絡めである', isCorrect: false },
+            { text: 'ポルトガルの「バカリャウ・ア・ブラス」は干し鱈＋極細芋＋卵、スペインの「ウエボス・ロトス」は生ハム＆半熟目玉焼き崩しである', isCorrect: false }
+          ],
+          explanation: '中国四川・雲南の「狼牙土豆（炸洋芋）」は、波切り芋に花椒・唐辛子・クミン・折耳根（ドクダミの根）等をたっぷり絡めるパンチの効いた屋台料理です。'
+        },
+        {
+          lesson: '第6章',
+          q: '世界のパウダー調味型フライドポテトについて、1970年代に「チキンソルト」を考案した人物と、メキシコでの代表的な掛け調味の組み合わせはどれか。',
+          choices: [
+            { text: 'ピーター・ブリンクワース氏 ／ タヒン・チャモイ・フゴマギー', isCorrect: true },
+            { text: '李鳳九氏 ／ アンダルーズ・サムライ', isCorrect: false },
+            { text: 'フリッツ氏 ／ モルトビネガー・オールドベイ', isCorrect: false },
+            { text: 'オノレ・ジュリアン氏 ／ クミン・折耳根', isCorrect: false }
+          ],
+          explanation: 'チキンソルトは1970年代に豪州のピーター・ブリンクワース氏が考案しました（オニオン・ガーリック・セロリ塩・パプリカ・チキンブイヨン・MSG等）。メキシコではタヒン・チャモイ・フゴマギー等が使われます。'
+        },
+        {
+          lesson: '第7章',
+          q: '官能評価プロトコルの視覚チェックにおいて、「白く柔らかい仕上がり」と「黒焦げの仕上がり」からそれぞれ推定される主な原因の組み合わせはどれか。',
+          choices: [
+            { text: '白く柔らかい：油温不足 ／ 黒焦げ：油温過多または高還元糖', isCorrect: true },
+            { text: '白く柔らかい：還元糖過多 ／ 黒焦げ：油温不足', isCorrect: false },
+            { text: '白く柔らかい：高乾物率25% ／ 黒焦げ：水さらし過多', isCorrect: false },
+            { text: '白く柔らかい：牛脂使用 ／ 黒焦げ：クリアコート使用', isCorrect: false }
+          ],
+          explanation: '視覚チェックでは、淡い黄金色〜黄金褐色（USDA No. 1–2帯）が理想です。白く柔らかいのは油温不足（脱水・メイラード不足）、黒焦げは油温過多または原料の高還元糖の兆候です。'
+        },
+        {
+          lesson: '第7章',
+          q: '官能評価における「フライ・ファティーグ（ポテト疲労）」の説明として最も適切なものはどれか。',
+          choices: [
+            { text: '時間経過と残留水分のクラストへの移行によって硬さ（サクサク感）が抜け、やや噛み切りにくくなる食感劣化現象', isCorrect: true },
+            { text: '揚げ油の温度が高すぎてジャガイモの中心部が空洞化すること', isCorrect: false },
+            { text: '食べ過ぎによって人間の顎が疲労する生理現象のこと', isCorrect: false },
+            { text: '揚げている最中にフライヤーの油温が急降下する機器トラブルのこと', isCorrect: false }
+          ],
+          explanation: 'フライ・ファティーグは、揚げ上がり後の時間経過に伴い内部の残留水分が外皮へ移行（aw上昇→ガラス転移）し、硬さが抜けてやや噛み切りにくくなる現象を指します。'
+        },
+        {
+          lesson: '第7章',
+          q: '料理設計における目的論（テロス）において、「塩フライドポテト」はどのような設計思想として位置づけられるか。',
+          choices: [
+            { text: '水分活性0.45以下のガラス状態と高周波破断音、素材のメイラード香を最優先する「防衛的設計（素材主義・ミニマリズム）」', isCorrect: true },
+            { text: '水分活性0.93の媒体で軟化させながら五味調和を優先する「統合的設計」', isCorrect: false },
+            { text: 'スラップ・チップスと同様に意図的に酢酸で軟化させる「柔軟特化型設計」', isCorrect: false },
+            { text: '時間経過後のゴム転移を積極的に楽しむ「熟成軟化型設計」', isCorrect: false }
+          ],
+          explanation: '塩フライドポテトは水分活性0.45以下のガラス状態・高周波破断音・メイラード香を守る「防衛的設計」であり、時間経過（軟化）に抗って揚げたてを味わう設計です。'
+        },
+        {
+          lesson: '第7章',
+          q: '料理設計における目的論において、「ケチャップ・フライドポテト」が「統合的設計」と呼ばれる物理的・感覚的理由はどれか。',
+          choices: [
+            { text: '水分活性0.93のソースによる軟化（ゴム転移）を受け入れる代わりに、基本五味の調和（アンプリチュード）と酢酸の口中リセット効果、潤滑性を最優先するため', isCorrect: true },
+            { text: 'ケチャップを塗ることで水分活性が0.20まで下がり、ガラス状態が強化されるため', isCorrect: false },
+            { text: 'ケチャップが5 kHz以上の高周波破断音を2倍に増幅するため', isCorrect: false },
+            { text: 'ケチャップには酢酸やクエン酸が一切含まれず、油脂を固めるため', isCorrect: false }
+          ],
+          explanation: 'ケチャップ（aw 0.93–0.936、pH 3.55–4.2）を付けると外皮は水分移行で軟化しますが、その代わりに五味調和（アンプリチュード）と酢酸による口中リセット（脂疲れ防止）を最大化する統合的設計となります。'
+        },
+        {
+          lesson: '第7章',
+          q: 'AMAΛΘEIA理論を応用した「提供形態のオントロジー」において、ソースを「調理段階で混ぜ込む（または上から掛ける）」行為と「別添え（ディップ）」の違いはどのように位置づけられるか。',
+          choices: [
+            { text: '混ぜ込み・上掛けは「単一の複合料理への統合」、別添え（ディップ）は「二つの独立実体を保ちつつサクサク感を部分防衛する折衷設計」と位置づけられる', isCorrect: true },
+            { text: '混ぜ込みは「防衛的設計」、別添えは「違法な加工形態」と位置づけられる', isCorrect: false },
+            { text: '別添え（ディップ）は「単一の複合料理への統合」であり、上から掛ける行為こそが「ガラス状態の完全防衛」である', isCorrect: false },
+            { text: '提供形態によってオントロジー上の分類は一切変化しない', isCorrect: false }
+          ],
+          explanation: '第7章7.2の通り、ソースの混ぜ込み・上掛けは単一複合料理への統合を意味し、別添え（ディップ）は二つの独立実体を保ちつつ食べる直前までクラストのサクサク感を部分防衛する折衷設計です。'
+        },
+        {
+          lesson: '第7章',
+          q: '【1級総合設計ケース】「デリバリー専門のハンバーガー店で、到着まで25分かかる。紙袋は蒸気でこもりやすく、顧客は『カリッとした塩味』を強く求めている」。マイスター1級として採用すべき最適パッケージはどれか。',
+          choices: [
+            { text: '透明クリアコート（加工デンプン・米粉等皮膜）付きポテトを採用し、味付けはパウダーまたは塩のみ、もしソースを付ける場合でも「別添え（折衷設計）」にする', isCorrect: true },
+            { text: 'ノンコートのシューストリング6 mmに温かいグレービーとチーズカードを上から掛けて密閉容器に入れる', isCorrect: false },
+            { text: '乾物率16%のジャガイモを130 °Cで一度だけ揚げ、ケチャップを調理段階で全面に混ぜ込んで届ける', isCorrect: false },
+            { text: '焼いていない白食パンにモルトビネガーを大量に染み込ませたチップスを挟んで25分蒸らす', isCorrect: false }
+          ],
+          explanation: '25分の密閉配送でカリッと感と塩味（防衛的設計）を守るには、20–30分（格子等で40分以上）クリスピーを保持できる透明クリアコート製品を選び、水分活性を上げない塩／パウダー調味、ソースが必要な場合も別添え（折衷設計）にすべきです。'
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'fpm_exam_history_v1';
+    const state = {
+      selectedGrade: 'grade3',
+      examineeName: '',
+      items: [],
+      answers: {},
+      certId: '',
+      pdfBlob: null,
+      pdfUrl: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveHistory(gradeKey, score, total, dateStr, certId) {
+      try {
+        const hist = loadHistory();
+        const prev = hist[gradeKey];
+        const shouldUpdate = !prev || score >= prev.bestScore;
+        if (shouldUpdate) {
+          hist[gradeKey] = { bestScore: score, total, passedDate: dateStr, certId };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(hist));
+        }
+      } catch (e) {
+        // localStorage unavailable
+      }
+    }
+
+    function renderHistoryBadges() {
+      const hist = loadHistory();
+      ['grade3', 'grade2', 'grade1'].forEach((gk) => {
+        const badge = $(`badge-${gk}`);
+        const record = hist[gk];
+        if (record) {
+          badge.textContent = `合格済（最高 ${record.bestScore}/${record.total}問・${record.passedDate}）`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.textContent = '';
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
+    function selectGrade(gradeKey) {
+      state.selectedGrade = gradeKey;
+      document.querySelectorAll('.grade-card').forEach((card) => {
+        const isTarget = card.dataset.grade === gradeKey;
+        card.classList.toggle('selected', isTarget);
+        card.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+      });
+      const cfg = GRADE_CONFIGS[gradeKey];
+      $('start-btn').textContent = `選択した級（${cfg.shortName}）の認定試験を始める`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateCertId(prefix, year) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return `${prefix}-${year}-${code}`;
+    }
+
+    function formatJapaneseDate(date) {
+      return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+    }
+
+    function clearPdfState() {
+      state.pdfBlob = null;
+      if (state.pdfUrl) {
+        URL.revokeObjectURL(state.pdfUrl);
+        state.pdfUrl = null;
+      }
+    }
+
+    function showScreen(screenId) {
+      ['screen-start', 'screen-quiz', 'screen-result'].forEach((id) => {
+        $(id).classList.toggle('hidden', id !== screenId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prepareQuiz() {
+      clearPdfState();
+      const cfg = GRADE_CONFIGS[state.selectedGrade];
+      const bank = QUESTION_BANK[state.selectedGrade];
+      state.items = shuffleArray(bank).map((qObj) => ({
+        qObj,
+        choices: shuffleArray(qObj.choices)
+      }));
+      state.answers = {};
+      $('quiz-header-info').textContent = `受験級：${cfg.shortName} ／ 受験者：${state.examineeName}`;
+      $('submit-hint').textContent = `全${cfg.total}問に回答すると「採点する」ボタンが押せるようになります。`;
+      renderQuiz();
+      updateProgress();
+      showScreen('screen-quiz');
+    }
+
+    function renderQuiz() {
+      const container = $('questions-container');
+      container.innerHTML = '';
+
+      state.items.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        const tag = document.createElement('div');
+        tag.className = 'question-tag';
+        tag.textContent = `第${qIndex + 1}問（${item.qObj.lesson}）`;
+        card.appendChild(tag);
+
+        const title = document.createElement('p');
+        title.className = 'question-title';
+        title.textContent = item.qObj.q;
+        card.appendChild(title);
+
+        const list = document.createElement('div');
+        list.className = 'choice-list';
+
+        item.choices.forEach((choice, cIndex) => {
+          const label = document.createElement('label');
+          label.className = 'choice-label';
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `q_${qIndex}`;
+          radio.value = String(cIndex);
+          radio.addEventListener('change', () => {
+            state.answers[qIndex] = cIndex;
+            list.querySelectorAll('.choice-label').forEach((el) => el.classList.remove('picked'));
+            label.classList.add('picked');
+            updateProgress();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = choice.text;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          list.appendChild(label);
+        });
+
+        card.appendChild(list);
+        container.appendChild(card);
+      });
+    }
+
+    function updateProgress() {
+      const total = state.items.length;
+      const answeredCount = Object.keys(state.answers).length;
+      $('progress-text').textContent = `回答済み ${answeredCount} / ${total}`;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      $('progress-fill').style.width = `${pct}%`;
+
+      const submitBtn = $('submit-btn');
+      const allDone = answeredCount === total && total > 0;
+      submitBtn.disabled = !allDone;
+      $('submit-hint').textContent = allDone
+        ? 'すべての問題に回答済みです。「採点する」を押して結果を確認してください。'
+        : `あと ${total - answeredCount} 問に回答すると「採点する」ボタンが押せるようになります。`;
+    }
+
+    function wrapTextChars(ctx, text, maxWidth) {
+      const lines = [];
+      let current = '';
+      for (const ch of text) {
+        const test = current + ch;
+        if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+          lines.push(current);
+          current = ch;
+        } else {
+          current = test;
+        }
+      }
+      if (current.length > 0) {
+        lines.push(current);
+      }
+      return lines;
+    }
+
+    async function drawCertificate(cfg, score, passedDate, certId) {
+      await document.fonts.ready;
+      const canvas = $('cert-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const serifFont = "'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif";
+
+      // 白地 & 内側生成り背景
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fdfaf3';
+      ctx.fillRect(60, 60, W - 120, H - 120);
+
+      // 級別の外枠・内枠
+      ctx.strokeStyle = cfg.outerColor;
+      ctx.lineWidth = 18;
+      ctx.strokeRect(54, 54, W - 108, H - 108);
+
+      ctx.strokeStyle = cfg.innerColor;
+      ctx.lineWidth = 5;
+      ctx.strokeRect(82, 82, W - 164, H - 164);
+
+      // 四隅の装飾
+      const cornerLen = 46;
+      const corners = [
+        [98, 98, 1, 1],
+        [W - 98, 98, -1, 1],
+        [98, H - 98, 1, -1],
+        [W - 98, H - 98, -1, -1]
+      ];
+      ctx.strokeStyle = cfg.innerColor;
+      ctx.lineWidth = 4;
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + dy * cornerLen);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + dx * cornerLen, cy);
+        ctx.stroke();
+      });
+
+      // 右上：証明番号
+      ctx.fillStyle = '#334155';
+      ctx.font = `600 28px ${serifFont}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`証明番号 ${certId}`, W - 140, 165);
+
+      // 上部中央：級バッジ
+      const pillW = 460;
+      const pillH = 54;
+      const pillX = (W - pillW) / 2;
+      const pillY = 148;
+      ctx.fillStyle = cfg.badgeBg;
+      ctx.fillRect(pillX, pillY, pillW, pillH);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `700 28px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(`フライドポテトマイスター ${cfg.certLabel}`, W / 2, pillY + 37);
+
+      // タイトル
+      ctx.fillStyle = cfg.outerColor;
+      ctx.font = `700 100px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('認　定　証', W / 2, 316);
+
+      // タイトル下の装飾線
+      ctx.strokeStyle = cfg.innerColor;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 260, 352);
+      ctx.lineTo(W / 2 + 260, 352);
+      ctx.stroke();
+
+      // サブタイトル
+      ctx.fillStyle = '#475569';
+      ctx.font = `600 34px ${serifFont}`;
+      ctx.fillText('フライドポテトマイスター認定講座（全7回）', W / 2, 412);
+
+      // 氏名
+      ctx.fillStyle = '#0f172a';
+      const nameText = `${state.examineeName}　殿`;
+      let nameFontSize = 74;
+      ctx.font = `700 ${nameFontSize}px ${serifFont}`;
+      while (ctx.measureText(nameText).width > W - 360 && nameFontSize > 44) {
+        nameFontSize -= 4;
+        ctx.font = `700 ${nameFontSize}px ${serifFont}`;
+      }
+      ctx.fillText(nameText, W / 2, 548);
+
+      const nameWidth = Math.min(Math.max(ctx.measureText(nameText).width + 80, 560), W - 320);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - nameWidth / 2, 578);
+      ctx.lineTo(W / 2 + nameWidth / 2, 578);
+      ctx.stroke();
+
+      // 本文
+      const bodyText = `あなたはフライドポテトマイスター認定講座において所定の課程を修め、${cfg.certLabel}認定試験に合格されましたので、ここにその資格を認定します。`;
+      ctx.fillStyle = '#1e293b';
+      ctx.font = `500 40px ${serifFont}`;
+      ctx.textAlign = 'left';
+      const maxBodyWidth = W - 420;
+      const lines = wrapTextChars(ctx, bodyText, maxBodyWidth);
+      const startX = (W - maxBodyWidth) / 2;
+      let currentY = 678;
+      lines.forEach((line) => {
+        ctx.fillText(line, startX, currentY);
+        currentY += 66;
+      });
+
+      // 得点・合格日
+      const acc = Math.round((score / cfg.total) * 100);
+      const metaY = Math.max(currentY + 55, 965);
+      ctx.fillStyle = cfg.outerColor;
+      ctx.font = `600 36px ${serifFont}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`得点　${score}／${cfg.total}問（正答率 ${acc}%）`, startX, metaY);
+      ctx.fillText(`合格日　${formatJapaneseDate(passedDate)}`, startX, metaY + 62);
+
+      // 発行者・角印風
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `700 36px ${serifFont}`;
+      ctx.textAlign = 'right';
+      ctx.fillText('フライドポテトマイスター認定講座', W - 265, metaY + 62);
+
+      const stampX = W - 235;
+      const stampY = metaY - 12;
+      ctx.strokeStyle = '#b91c1c';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(stampX, stampY, 92, 92);
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = `700 28px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('認定', stampX + 46, stampY + 40);
+      ctx.fillText('之印', stampX + 46, stampY + 74);
+
+      // 下部注記
+      ctx.fillStyle = '#64748b';
+      ctx.font = `500 23px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('本認定証は民間認定講座の合格を示すものであり、国家資格や食品衛生責任者等の公的免許ではありません。', W / 2, H - 118);
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function buildPdfFromJpeg(jpegBytes, imgW, imgH) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      let byteOffset = 0;
+      const offsets = [0];
+
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteOffset += u8.length;
+      }
+
+      function pushStr(str) {
+        pushBytes(enc.encode(str));
+      }
+
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets.push(byteOffset);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      offsets.push(byteOffset);
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      offsets.push(byteOffset);
+      pushStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>\nendobj\n');
+
+      const contentStream = 'q 842 0 0 595 0 0 cm /Im0 Do Q';
+      const contentBytes = enc.encode(contentStream);
+      offsets.push(byteOffset);
+      pushStr(`4 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+      pushBytes(contentBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      offsets.push(byteOffset);
+      pushStr(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      const xrefOffset = byteOffset;
+      pushStr('xref\n0 6\n');
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) {
+        const offStr = String(offsets[i]).padStart(10, '0');
+        pushStr(`${offStr} 00000 n \n`);
+      }
+
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function getPdfBlob() {
+      if (state.pdfBlob) {
+        return state.pdfBlob;
+      }
+      const canvas = $('cert-canvas');
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const base64 = dataUrl.split(',')[1];
+      const jpegBytes = base64ToUint8Array(base64);
+      state.pdfBlob = buildPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
+      return state.pdfBlob;
+    }
+
+    async function gradeQuiz() {
+      clearPdfState();
+      const cfg = GRADE_CONFIGS[state.selectedGrade];
+      let score = 0;
+      const reviewContainer = $('review-container');
+      reviewContainer.innerHTML = '';
+
+      state.items.forEach((item, qIndex) => {
+        const chosenIdx = state.answers[qIndex];
+        const chosenChoice = item.choices[chosenIdx];
+        const correctChoice = item.choices.find((c) => c.isCorrect);
+        const isCorrect = Boolean(chosenChoice && chosenChoice.isCorrect);
+        if (isCorrect) {
+          score += 1;
+        }
+
+        const review = document.createElement('div');
+        review.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+
+        const head = document.createElement('div');
+        const badge = document.createElement('span');
+        badge.className = `review-badge ${isCorrect ? 'correct' : 'wrong'}`;
+        badge.textContent = isCorrect ? '正解' : '不正解';
+        head.appendChild(badge);
+
+        const qTitle = document.createElement('strong');
+        qTitle.textContent = `第${qIndex + 1}問（${item.qObj.lesson}）：${item.qObj.q}`;
+        head.appendChild(qTitle);
+        review.appendChild(head);
+
+        const ansBox = document.createElement('div');
+        ansBox.className = 'review-answer';
+        const yourLine = document.createElement('div');
+        yourLine.textContent = `あなたの回答：${chosenChoice ? chosenChoice.text : '未回答'}`;
+        const correctLine = document.createElement('div');
+        correctLine.style.fontWeight = '700';
+        correctLine.textContent = `正解：${correctChoice.text}`;
+        ansBox.appendChild(yourLine);
+        ansBox.appendChild(correctLine);
+        review.appendChild(ansBox);
+
+        const exp = document.createElement('p');
+        exp.className = 'review-exp';
+        exp.textContent = `解説：${item.qObj.explanation}`;
+        review.appendChild(exp);
+
+        reviewContainer.appendChild(review);
+      });
+
+      const passed = score >= cfg.passLine;
+      const acc = Math.round((score / cfg.total) * 100);
+      const banner = $('result-banner');
+      banner.className = `result-banner ${passed ? 'pass' : 'fail'}`;
+      $('result-grade-label').textContent = `フライドポテトマイスター ${cfg.shortName}`;
+      $('result-status').textContent = passed ? '合格おめでとうございます！' : '惜しくも不合格です';
+      $('result-score').textContent = `${score} / ${cfg.total} 問正解（${acc}%）`;
+      $('result-message').textContent = passed
+        ? `合格基準（${cfg.passLine}問・${cfg.passPct}%以上）を満たしました。下の公式認定証をPDFまたはPNG画像で保存できます。`
+        : `合格基準は${cfg.passLine}問（${cfg.passPct}%）以上です。下の解説で復習し、「同じ級をもう一度受験する」から再挑戦できます。`;
+
+      $('review-heading').textContent = `全${cfg.total}問の採点結果と解説`;
+
+      const certSection = $('cert-section');
+      if (passed) {
+        const now = new Date();
+        const dateStr = formatJapaneseDate(now);
+        state.certId = generateCertId(cfg.prefix, now.getFullYear());
+        $('cert-meta-text').textContent = `受験級：${cfg.certLabel} ／ 受験者：${state.examineeName} ／ 証明番号：${state.certId} ／ 合格日：${dateStr}`;
+        certSection.classList.remove('hidden');
+        saveHistory(cfg.key, score, cfg.total, dateStr, state.certId);
+        renderHistoryBadges();
+        await drawCertificate(cfg, score, now, state.certId);
+      } else {
+        certSection.classList.add('hidden');
+      }
+
+      showScreen('screen-result');
+    }
+
+    document.querySelectorAll('.grade-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        selectGrade(card.dataset.grade);
+      });
+    });
+
+    $('reset-history-btn').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // ignore
+      }
+      renderHistoryBadges();
+    });
+
+    $('start-btn').addEventListener('click', () => {
+      const trimmed = $('examinee-name').value.trim();
+      if (!trimmed) {
+        $('name-error').textContent = 'お名前を入力してください（認定証に印字されます）。';
+        $('examinee-name').focus();
+        return;
+      }
+      if (trimmed.length > 30) {
+        $('name-error').textContent = 'お名前は30文字以内で入力してください。';
+        $('examinee-name').focus();
+        return;
+      }
+      $('name-error').textContent = '';
+      state.examineeName = trimmed;
+      prepareQuiz();
+    });
+
+    $('examinee-name').addEventListener('input', () => {
+      if ($('examinee-name').value.trim()) {
+        $('name-error').textContent = '';
+      }
+    });
+
+    $('back-start-btn').addEventListener('click', () => {
+      clearPdfState();
+      showScreen('screen-start');
+    });
+
+    $('submit-btn').addEventListener('click', () => {
+      gradeQuiz();
+    });
+
+    $('retry-btn').addEventListener('click', () => {
+      prepareQuiz();
+    });
+
+    $('change-grade-btn').addEventListener('click', () => {
+      clearPdfState();
+      showScreen('screen-start');
+    });
+
+    $('download-pdf-btn').addEventListener('click', () => {
+      const cfg = GRADE_CONFIGS[state.selectedGrade];
+      const blob = getPdfBlob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `フライドポテトマイスター${cfg.prefix}_認定証_${state.certId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+
+    $('open-pdf-btn').addEventListener('click', () => {
+      const blob = getPdfBlob();
+      if (state.pdfUrl) {
+        URL.revokeObjectURL(state.pdfUrl);
+      }
+      state.pdfUrl = URL.createObjectURL(blob);
+      window.open(state.pdfUrl, '_blank', 'noopener');
+    });
+
+    $('download-png-btn').addEventListener('click', () => {
+      const cfg = GRADE_CONFIGS[state.selectedGrade];
+      const canvas = $('cert-canvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `フライドポテトマイスター${cfg.prefix}_認定証_${state.certId}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    renderHistoryBadges();
+  </script>
+</body>
+</html>
