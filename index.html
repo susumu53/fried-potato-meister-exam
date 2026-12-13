@@ -501,15 +501,40 @@
       background: #fffaf0;
     }
 
-    .bonus-title-box {
+    .bonus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .bonus-item {
       background: #ffffff;
       border: 1px solid var(--border);
       border-left: 5px solid var(--accent);
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin: 12px 0 16px;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bonus-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .bonus-item-title {
       font-weight: 700;
       color: var(--primary);
+      font-size: 1.02rem;
     }
 
     .hidden {
@@ -657,12 +682,9 @@
       </div>
 
       <div id="bonus-section" class="card bonus-card hidden">
-        <h2>🎁 合格者限定特典</h2>
-        <p style="margin: 0;">認定試験への合格おめでとうございます！合格された方限定で、第7章「塩 vs ケチャップ」の食哲学をマンガで楽しめる特別編を公開しています。</p>
-        <div class="bonus-title-box">
-          マンガ『スキャクマのごはん』究極のフライドポテトへの道 ― 塩かケチャップかそれが問題だ 哲学編
-        </div>
-        <a id="bonus-link" class="btn btn-gold btn-block" href="#" target="_blank" rel="noopener">合格者限定特典マンガを読む（noteへ移動） ↗</a>
+        <h2>🎁 合格者限定特典（特別マンガ全3作品）</h2>
+        <p style="margin: 0;">認定試験への合格おめでとうございます！合格された方限定で、一般非公開の『マンガ　スキャクマのごはん　究極のフライドポテトへの道』シリーズ全3編をご覧いただけます。</p>
+        <div id="bonus-list" class="bonus-list"></div>
       </div>
 
       <div class="card">
@@ -1542,16 +1564,55 @@
       }
     }
 
-    const BONUS_URL_B64 = 'aHR0cHM6Ly9ub3RlLmNvbS9wcmV2aWV3L25iYzQxNmJiMWI1MGU/cHJldl9hY2Nlc3Nfa2V5PTdlN2UyZTMzN2I4NDlmNjM2YjJmZjYyNjZhZThkNTVk';
+    const BONUS_ITEMS = [
+      {
+        badge: '特典1・基礎／理論編',
+        title: 'マンガ　スキャクマのごはん　究極のフライドポテトへの道',
+        urlB64: 'aHR0cHM6Ly9ub3RlLmNvbS9wcmV2aWV3L25kMzBjOWJhMTg4MzY/cHJldl9hY2Nlc3Nfa2V5PWEzODk3NTYxODVhNmRiYWZlNjY3NjI4ZTk0NmY5MWJk'
+      },
+      {
+        badge: '特典2・実践調理編',
+        title: 'マンガ　スキャクマのごはん　究極のフライドポテトへの道　作る',
+        urlB64: 'aHR0cHM6Ly9ub3RlLmNvbS9wcmV2aWV3L240MGJiY2JiNGM3MTg/cHJldl9hY2Nlc3Nfa2V5PWE3YzliYmRkNGZmMmIzMDJlOGZjYWI0NjA2YjI1NzE1'
+      },
+      {
+        badge: '特典3・食哲学編',
+        title: 'マンガ　スキャクマのごはん　究極のフライドポテトへの道　塩かケチャップかそれが問題だ　哲学編',
+        urlB64: 'aHR0cHM6Ly9ub3RlLmNvbS9wcmV2aWV3L25iYzQxNmJiMWI1MGU/cHJldl9hY2Nlc3Nfa2V5PTdlN2UyZTMzN2I4NDlmNjM2YjJmZjYyNjZhZThkNTVk'
+      }
+    ];
 
     function setBonusVisible(isPassed) {
       const sec = $('bonus-section');
-      const link = $('bonus-link');
+      const list = $('bonus-list');
+      list.innerHTML = '';
       if (isPassed) {
-        link.href = atob(BONUS_URL_B64);
+        BONUS_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'bonus-item';
+
+          const badge = document.createElement('span');
+          badge.className = 'bonus-badge';
+          badge.textContent = item.badge;
+
+          const title = document.createElement('div');
+          title.className = 'bonus-item-title';
+          title.textContent = item.title;
+
+          const link = document.createElement('a');
+          link.className = 'btn btn-gold';
+          link.href = atob(item.urlB64);
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = 'このマンガを読む（noteへ移動） ↗';
+
+          card.appendChild(badge);
+          card.appendChild(title);
+          card.appendChild(link);
+          list.appendChild(card);
+        });
         sec.classList.remove('hidden');
       } else {
-        link.href = '#';
         sec.classList.add('hidden');
       }
     }
