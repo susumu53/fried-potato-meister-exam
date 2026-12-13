@@ -496,6 +496,22 @@
       color: var(--muted);
     }
 
+    .bonus-card {
+      border: 2px solid var(--accent);
+      background: #fffaf0;
+    }
+
+    .bonus-title-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
     .hidden {
       display: none !important;
     }
@@ -638,6 +654,15 @@
           <button type="button" id="open-pdf-btn" class="btn btn-gold">PDFを新しいタブで開く</button>
           <button type="button" id="download-png-btn" class="btn btn-secondary">画像（PNG）で保存</button>
         </div>
+      </div>
+
+      <div id="bonus-section" class="card bonus-card hidden">
+        <h2>🎁 合格者限定特典</h2>
+        <p style="margin: 0;">認定試験への合格おめでとうございます！合格された方限定で、第7章「塩 vs ケチャップ」の食哲学をマンガで楽しめる特別編を公開しています。</p>
+        <div class="bonus-title-box">
+          マンガ『スキャクマのごはん』究極のフライドポテトへの道 ― 塩かケチャップかそれが問題だ 哲学編
+        </div>
+        <a id="bonus-link" class="btn btn-gold btn-block" href="#" target="_blank" rel="noopener">合格者限定特典マンガを読む（noteへ移動） ↗</a>
       </div>
 
       <div class="card">
@@ -1517,6 +1542,20 @@
       }
     }
 
+    const BONUS_URL_B64 = 'aHR0cHM6Ly9ub3RlLmNvbS9oZXJvX2FzX2FfaG9iYnR5L24vbmJjNDE2YmIxYjUwZQ==';
+
+    function setBonusVisible(isPassed) {
+      const sec = $('bonus-section');
+      const link = $('bonus-link');
+      if (isPassed) {
+        link.href = atob(BONUS_URL_B64);
+        sec.classList.remove('hidden');
+      } else {
+        link.href = '#';
+        sec.classList.add('hidden');
+      }
+    }
+
     function showScreen(screenId) {
       ['screen-start', 'screen-quiz', 'screen-result'].forEach((id) => {
         $(id).classList.toggle('hidden', id !== screenId);
@@ -1526,6 +1565,7 @@
 
     function prepareQuiz() {
       clearPdfState();
+      setBonusVisible(false);
       const cfg = GRADE_CONFIGS[state.selectedGrade];
       const bank = QUESTION_BANK[state.selectedGrade];
       state.items = shuffleArray(bank).map((qObj) => ({
@@ -1907,11 +1947,13 @@
         state.certId = generateCertId(cfg.prefix, now.getFullYear());
         $('cert-meta-text').textContent = `受験級：${cfg.certLabel} ／ 受験者：${state.examineeName} ／ 証明番号：${state.certId} ／ 合格日：${dateStr}`;
         certSection.classList.remove('hidden');
+        setBonusVisible(true);
         saveHistory(cfg.key, score, cfg.total, dateStr, state.certId);
         renderHistoryBadges();
         await drawCertificate(cfg, score, now, state.certId);
       } else {
         certSection.classList.add('hidden');
+        setBonusVisible(false);
       }
 
       showScreen('screen-result');
@@ -1957,6 +1999,7 @@
 
     $('back-start-btn').addEventListener('click', () => {
       clearPdfState();
+      setBonusVisible(false);
       showScreen('screen-start');
     });
 
@@ -1970,6 +2013,7 @@
 
     $('change-grade-btn').addEventListener('click', () => {
       clearPdfState();
+      setBonusVisible(false);
       showScreen('screen-start');
     });
 
